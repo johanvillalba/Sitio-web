@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>App Web Interactiva</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<audio id="audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+  <div id="alerta" class="hidden" onclick="cerrarAlerta()">
+    <div class="alerta-contenido" onclick="event.stopPropagation()">
+      <button class="cerrar-alerta" onclick="cerrarAlerta()">✕</button>
+      <p>Hola 👋 Bienvenido al dashboard!</p>
+    </div>
+  </div>
+
+<!-- LOGIN -->
+<div class="container" id="login-container">
+  <div class="card">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Usuario">
+    <input type="password" id="password" placeholder="Contraseña">
+    <button onclick="login()">Ingresar</button>
+    <p id="error"></p>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="container hidden" id="dashboard">
+  <h1>Bienvenido 👋</h1>
+
+  <!-- BOTONES -->
+  <div class="section">
+    <button onclick="cambiarColor()">Cambiar Color</button>
+    <button onclick="mostrarAlerta()">Alerta</button>
+  </div>
+
+  
+  <!-- INPUT DINÁMICO -->
+  <div class="section">
+    <input type="text" id="taskInput" placeholder="Nueva tarea">
+    <button onclick="addTask()">Agregar</button>
+    <ul id="taskList"></ul>
+  </div>
+
+  <!-- SLIDER -->
+  <div class="section">
+    <label>Volumen:</label>
+    <input type="range" min="0" max="100" value="50" oninput="updateValue(this.value)">
+    <span id="value">50</span>
+  </div>
+
+  <!-- SWITCH -->
+  <div class="section">
+    <label class="switch">
+      <input type="checkbox" onchange="toggleModo(this)">
+      <span class="slider"></span>
+    </label>
+    <span>Modo oscuro</span>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
